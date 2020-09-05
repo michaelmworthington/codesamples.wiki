@@ -1,3 +1,0 @@
-# A SideBar
-
-hello world
