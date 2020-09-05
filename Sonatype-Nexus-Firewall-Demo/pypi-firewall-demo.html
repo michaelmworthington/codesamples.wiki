@@ -1,0 +1,147 @@
+<h2>Introduction</h2>
+<p>This page walks through the steps to set up NXRM and a CentOS Docker container to test PyPi Firewall using <a href="https://pypi.python.org/">https://pypi.python.org/</a>
+</p>
+<p>
+  <span style="color: rgb(255,56,96);">
+    <span style="color: rgb(0,0,0);">See the official docs at <a href="https://help.sonatype.com/repomanager3/pypi-repositories">https://help.sonatype.com/repomanager3/pypi-repositories</a>. </span>
+  </span>
+  <span style="color: rgb(0,0,0);">Also see out internal test guide at</span>
+  <span style="color: rgb(0,0,0);">
+    <span style="color: rgb(255,56,96);"> <ac:link>
+        <ri:page ri:content-title="PyPI testing" ri:space-key="Nexus"/>
+      </ac:link>
+    </span>
+  </span>
+</p>
+<p>
+  <span style="color: rgb(0,0,0);">
+    <span style="color: rgb(255,56,96);">
+      <span style="color: rgb(0,0,0);">Also see Fernando's page about local Pip config: </span>
+      <ac:link>
+        <ri:page ri:content-title="Tech Resource - Getting Started with pip and Firewall for PyPI"/>
+      </ac:link>
+    </span>
+  </span>
+</p>
+<h2>Table of Contents</h2>
+<p>
+  <ac:structured-macro ac:macro-id="ec83ac57-c711-4817-a1cd-2dfee42ff390" ac:name="toc" ac:schema-version="1"/>
+</p>
+<h2>Prerequisites</h2>
+<ul>
+  <li>IQ Server installed and running</li>
+  <li>NXRM 3 installed and running and configured with the IQ Server</li>
+  <li>Docker for Mac installed and running</li>
+</ul>
+<h2>Step 1. Create a new PyPi Proxy Repository in NXRM</h2>
+<p>Use <a href="https://pypi.python.org/">https://pypi.python.org/</a> as the Remote URL</p>
+<p>
+  <ac:image ac:height="250">
+    <ri:attachment ri:filename="image2018-5-17_8-49-40.png"/>
+  </ac:image>
+</p>
+<h2>Step 2. Enable Firewall for the New Proxy Repo</h2>
+<p>
+  <ac:image ac:height="250">
+    <ri:attachment ri:filename="image2018-5-17_8-50-20.png"/>
+  </ac:image>
+</p>
+<h2>Step 3. Run the CentOS Docker Image in Interactive Mode</h2>
+<ac:structured-macro ac:macro-id="00253132-178a-433e-ba46-74a5b73fc136" ac:name="code" ac:schema-version="1">
+  <ac:parameter ac:name="title">interactive terminal and remove on exit</ac:parameter>
+  <ac:plain-text-body><![CDATA[docker run -it --rm python bash]]></ac:plain-text-body>
+</ac:structured-macro>
+<p class="auto-cursor-target">
+  <br/>
+</p>
+<ac:structured-macro ac:macro-id="8106eb97-cca6-4dae-bdcc-5daa2da66a7d" ac:name="tip" ac:schema-version="1">
+  <ac:rich-text-body>
+    <p>unlike the centos image used in the <a href="https://docs.sonatype.com/display/CS/Tech+Resource+-+YUM+Firewall+Demo">Tech Resource - YUM Firewall Demo</a>, the python image runs the 'python3' command when starting the container, rather than plain 'bash'.</p>
+    <p>since i just want to run a couple pip commands from bash, force docker to run bash.</p>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<p>
+  <br/>
+</p>
+<h2>Step 4. Use vi to Add a PyPi Repos Config for NXRM</h2>
+<p class="auto-cursor-target">
+  <br/>
+</p>
+<ac:structured-macro ac:macro-id="05285c45-2062-402f-afb7-2a82f92c8adb" ac:name="code" ac:schema-version="1">
+  <ac:plain-text-body><![CDATA[###### TODO #####
+#   this didn't work out of the box with python3.6/pip10.0.1 in the latest docker image
+#   for now, i'll just specify it on the pip install command line 
+
+# pip config set index http://host.docker.internal:8083/nexus/repository/pypi-python.org-proxy
+
+]]></ac:plain-text-body>
+</ac:structured-macro>
+<h2>Step 5. Use PyPi to Install selenium</h2>
+<ac:structured-macro ac:macro-id="9efcc943-5277-4514-a37a-cd5a52214fdd" ac:name="code" ac:schema-version="1">
+  <ac:plain-text-body><![CDATA[pip install -v --trusted-host host.docker.internal --index-url http://host.docker.internal:8083/nexus/repository/pypi-python.org-proxy/simple selenium]]></ac:plain-text-body>
+</ac:structured-macro>
+<h2>Step 6. Browse the PyPi Proxy Repo</h2>
+<p>
+  <ac:image ac:height="250">
+    <ri:attachment ri:filename="image2018-5-17_10-12-34.png"/>
+  </ac:image>
+</p>
+<h2>Step 7. Go to the Firewall Report</h2>
+<p>
+  <ac:image ac:height="150">
+    <ri:attachment ri:filename="image2018-5-17_10-13-4.png"/>
+  </ac:image>
+</p>
+<p>
+  <ac:image ac:height="250">
+    <ri:attachment ri:filename="image2018-5-17_10-14-1.png"/>
+  </ac:image>
+</p>
+<h2>Step 8. Test Quarantine</h2>
+<ac:structured-macro ac:macro-id="7b038c4c-c3a8-43c4-b342-85ad9b8b6a55" ac:name="tip" ac:schema-version="1">
+  <ac:rich-text-body>
+    <p>DJango 1.6 has <a href="http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-0474">CVE-2014-0474</a>, so you'll need to have Quarantine enabled in the capability you created in step 2 and Proxy=Fail in your <strong>Security-Critical</strong> policy in IQ Server</p>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<p class="auto-cursor-target">
+  <br/>
+</p>
+<ac:structured-macro ac:macro-id="e97a0a47-c1a6-4da2-8149-69919fc9c96d" ac:name="code" ac:schema-version="1">
+  <ac:plain-text-body><![CDATA[pip install -v --trusted-host host.docker.internal --index-url http://host.docker.internal:8083/nexus/repository/pypi-python.org-proxy/simple django==1.6]]></ac:plain-text-body>
+</ac:structured-macro>
+<h2>
+  <ac:image ac:height="250">
+    <ri:attachment ri:filename="image2018-5-17_10-18-47.png"/>
+  </ac:image>
+</h2>
+<p>
+  <ac:image ac:height="150">
+    <ri:attachment ri:filename="image2018-5-17_10-19-31.png"/>
+  </ac:image>
+</p>
+<p>
+  <ac:image ac:height="250">
+    <ri:attachment ri:filename="image2018-5-17_10-20-2.png"/>
+  </ac:image>
+</p>
+<p>
+  <br/>
+</p>
+<h2>Notes:</h2>
+<h3>The NXRM Tree View shows the Quarantined component:</h3>
+<p>You can reproduce the 403 - Quarantined error by clicking on the "Path" link: <a href="http://localhost:8083/nexus/repository/pypi-python.org-proxy/packages/f1/dd/271a9fa17b95a980ac66c44848fef72d29d904d3e141b219f6e91d1904ec/Django-1.6-py2.py3-none-any.whl">http://localhost:8083/nexus/repository/pypi-python.org-proxy/packages/f1/dd/271a9fa17b95a980ac66c44848fef72d29d904d3e141b219f6e91d1904ec/Django-1.6-py2.py3-none-any.whl</a>
+</p>
+<p>
+  <ac:image ac:height="250">
+    <ri:attachment ri:filename="image2018-5-17_10-22-14.png"/>
+  </ac:image>
+</p>
+<h3>The NXRM CIP in 3.11 + IQ 1.47 is currently broken:</h3>
+<p>
+  <ac:image ac:height="250">
+    <ri:attachment ri:filename="image2018-5-17_10-20-54.png"/>
+  </ac:image>
+</p>
+<p>
+  <br/>
+</p>
