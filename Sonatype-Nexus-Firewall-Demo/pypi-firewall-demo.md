@@ -31,8 +31,7 @@ Use [https://pypi.python.org/](https://pypi.python.org/) as the Remote URL
 
 # Step 2. Enable Firewall for the New Proxy Repo
 
-[[/images/pypi-fw-demo-2-enable-firewall.png]]
-    image2018-5-17_8-50-20.png
+[[images/pypi-fw-demo-2-enable-firewall.png]]
 
 # Step 3. Run the CentOS Docker Image in Interactive Mode
 
