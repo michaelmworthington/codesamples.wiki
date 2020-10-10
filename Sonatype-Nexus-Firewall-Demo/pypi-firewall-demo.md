@@ -25,7 +25,7 @@ Use [https://pypi.python.org/](https://pypi.python.org/) as the Remote URL
 
 <div align="center">
 
-![create-repo|640x456, 50%][pypi-fw-demo-1-create-repo]
+[[images/pypi-fw-demo-2-enable-firewall.png|640x456, 50%]]
 
 </div>
 
