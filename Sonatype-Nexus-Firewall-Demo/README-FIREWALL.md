@@ -4,7 +4,7 @@ List of step-by-step pages for Nexus Firewall
 
 # Premium Formats
 
-* Go
+* [Go](go-firewall-demo)
 * Maven
 * npm
 * NuGet

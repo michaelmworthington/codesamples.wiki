@@ -1,6 +1,6 @@
 **Premium Formats**
 
-* Go
+* [Go](go-firewall-demo)
 * Maven
 * npm
 * NuGet
