@@ -1,4 +1,4 @@
-# Introduction - MD
+# Introduction
 
 This page walks through the steps to set up NXRM and a CentOS Docker container 
 to test PyPi Firewall using [https://pypi.python.org/](https://pypi.python.org/)
@@ -10,14 +10,22 @@ See the official docs at 
 
 * [Prerequisites](#prerequisites)
 * [Step 1. Create a new Proxy Repository in NXRM](#step-1)
-* [Step 2. Enable Firewall for the New Proxy Repo](#step-2.-enable-firewall-for-the-new-proxy-repo)
-* ...    
+* [Step 2. Enable Firewall for the New Proxy Repo](#step-2)
+* [Step 3. Run Docker Image for the Dependency Manager](#step-3)
+* [Step 4. Set the environment to download packages from NXRM](#step-4)
+* [Step 5. Install a package](#step-5)
+* [Step 6. Browse NXRM to view it](#step-6)
+* [Step 7. View the Firewall Report](#step-7)
+* [Step 8. Test Quarantine](#step-8)
+* [Step 9. Notes](#step-9)
 
 # Prerequisites
 
 * IQ Server installed and running
 * NXRM 3 installed and running and configured with the IQ Server
 * Docker for Mac installed and running
+
+<a name="step1" />
 
 # Step 1. Create a new PyPi Proxy Repository in NXRM
 
@@ -29,20 +37,29 @@ Use [https://pypi.python.org/](https://pypi.python.org/) as the Remote URL
 
 </div>
 
+<a name="step2" />
+
 # Step 2. Enable Firewall for the New Proxy Repo
 
 [[images/pypi-fw-demo-2-enable-firewall.png]]
 
-# Step 3. Run the CentOS Docker Image in Interactive Mode
+<a name="step3" />
 
-interactive terminal and remove on exit
+# Step 3. Run the Docker Image in Interactive Mode
+
+This will create a shell (you need the -it) running in a container 
+named "pypi-proxy-demo" based on the default [python](https://hub.docker.com/_/python) image from Docker Hub. 
+When you exit the shell, the container will be removed (--rm)
 
     docker run -it --rm python bash
 
-> unlike the centos image used in the [Yum Firewall Demo](yum-firewall-demo.md), 
-> the python image runs the 'python3' command when starting the container, rather than plain 'bash'.
-> since i just want to run a couple pip commands from bash, force docker to run bash.
+> unlike the centos image used in the [Yum Firewall Demo](yum-firewall-demo), 
+> the python image runs the 'python3' command when starting the container, rather 
+> than plain 'bash'. since i just want to run a couple pip commands from bash, 
+> force docker to run bash.
   
+<a name="step4" />
+
 # Step 4. Use vi to Add a PyPi Repos Config for NXRM
 
     ###### TODO #####
@@ -51,58 +68,66 @@ interactive terminal and remove on exit
     
     # pip config set index http://host.docker.internal:8083/nexus/repository/pypi-python.org-proxy
 
+<a name="step5" />
+
 # Step 5. Use PyPi to Install selenium
 
-    pip install -v --trusted-host host.docker.internal --index-url http://host.docker.internal:8083/nexus/repository/pypi-python.org-proxy/simple selenium
+    pip install -v --trusted-host host.docker.internal --index-url http://host.docker.internal:8081/repository/pypi.python.org-proxy/simple selenium
+
+<a name="step6" />
 
 # Step 6. Browse the PyPi Proxy Repo
 
-    image2018-5-17_10-12-34.png
+[[images/pypi-fw-demo-6-browse-repo.png]]
+
+<a name="step7" />
 
 # Step 7. Go to the Firewall Report
 
 Repo List
-  
-    image2018-5-17_10-13-4.png
 
+[[images/pypi-fw-demo-7a-repo-list.png]]
+  
 IQ Server Report
   
-    image2018-5-17_10-14-1.png
-  
+[[images/pypi-fw-demo-7b-iq-report.png]]  
+
+
+<a name="step8" />
 
 # Step 8. Test Quarantine
 
-> DJango 1.6 has [CVE-2014-0474](http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-0474), 
+> DJango 1.6 has [CVE-2014-0474](http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-0474),
 > so you'll need to have Quarantine enabled in the capability you created in step 2 and Proxy=Fail 
 > in your **Security-Critical** policy in IQ Server
 
-    pip install -v --trusted-host host.docker.internal --index-url http://host.docker.internal:8083/nexus/repository/pypi-python.org-proxy/simple django==1.6
+    pip install -v --trusted-host host.docker.internal --index-url http://host.docker.internal:8081/repository/pypi.python.org-proxy/simple django==1.6
 
 Console Output
   
-    image2018-5-17_10-18-47.png
+[[images/pypi-fw-demo-8a-console-output.png]]  
   
 Repo List
   
-    image2018-5-17_10-19-31.png
+[[images/pypi-fw-demo-8b-repo-list.png]]  
   
 IQ Server Report
   
-    image2018-5-17_10-20-2.png
+[[images/pypi-fw-demo-8c-iq-report.png]]  
   
-# Notes:
+<a name="step9" />
 
-#### The NXRM Tree View shows the Quarantined component:
+# Step 9. Notes
 
-You can reproduce the 403 - Quarantined error by clicking on the "Path" link: 
-[http://localhost:8083/nexus/repository/pypi-python.org-proxy/packages/f1/dd/271a9fa17b95a980ac66c44848fef72d29d904d3e141b219f6e91d1904ec/Django-1.6-py2.py3-none-any.whl](http://localhost:8083/nexus/repository/pypi-python.org-proxy/packages/f1/dd/271a9fa17b95a980ac66c44848fef72d29d904d3e141b219f6e91d1904ec/Django-1.6-py2.py3-none-any.whl)
+## The NXRM Tree View shows the Quarantined component:
 
+You can reproduce the 403 - Quarantined error by clicking on the "Path" link: [http://host.docker.internal:8081/repository/pypi.python.org-proxy/packages/django/1.6/Django-1.6-py2.py3-none-any.whl](http://host.docker.internal:8081/repository/pypi.python.org-proxy/packages/django/1.6/Django-1.6-py2.py3-none-any.whl)
   
-    image2018-5-17_10-22-14.png
+[[images/pypi-fw-demo-9a-tree-view.png]]  
   
+[[images/pypi-fw-demo-9b-quarantine.png]]  
 
-#### The NXRM CIP in 3.11 + IQ 1.47 is currently broken:
+## You can view the component information panel (CIP) right in NXRM
 
-  
-    image2018-5-17_10-20-54.png
+[[images/pypi-fw-demo-9c-tree-view-cip.png]]  
   
