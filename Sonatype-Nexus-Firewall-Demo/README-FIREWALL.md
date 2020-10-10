@@ -16,7 +16,7 @@ List of step-by-step pages for Nexus Firewall
 
 * Apt
 * Bower
-* Cocoapods
+* [Cocoapods](cocoapods-firewall-demo)
 * Conan
 * Conda
 * R

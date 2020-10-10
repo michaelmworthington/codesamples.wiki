@@ -12,7 +12,7 @@
 
 * Apt
 * Bower
-* Cocoapods
+* [Cocoapods](cocoapods-firewall-demo)
 * Conan
 * Conda
 * R
