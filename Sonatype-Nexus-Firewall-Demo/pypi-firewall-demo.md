@@ -1,17 +1,17 @@
-# Introduction
+# Introduction - MD
 
 This page walks through the steps to set up NXRM and a CentOS Docker container 
-to test PyPi Firewall using [https://pypi.python.org/">https://pypi.python.org/
+to test PyPi Firewall using [https://pypi.python.org/](https://pypi.python.org/)
 
 See the official docs at 
-[https://help.sonatype.com/repomanager3/pypi-repositories](https://help.sonatype.com/repomanager3/pypi-repositories).
+[https://help.sonatype.com/repomanager3/pypi-repositories](https://help.sonatype.com/repomanager3/pypi-repositories)
 
 # Table of Contents
 
 * [Prerequisites](#prerequisites)
 * [Step 1. Create a new Proxy Repository in NXRM](#step-1)
 * [Step 2. Enable Firewall for the New Proxy Repo](#step-2.-enable-firewall-for-the-new-proxy-repo)
-    
+* ...    
 
 # Prerequisites
 
@@ -23,7 +23,7 @@ See the official docs at 
 
 Use [https://pypi.python.org/](https://pypi.python.org/) as the Remote URL
 
-    image2018-5-17_8-49-40.png
+![create-repo][pypi-fw-demo-1-create-repo]
 
 # Step 2. Enable Firewall for the New Proxy Repo
 
