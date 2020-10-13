@@ -10,6 +10,8 @@
 
 **Standard Formats**
 
+> In Product
+
 * Apt
 * Bower
 * [Cocoapods](cocoapods-firewall-demo)
@@ -17,9 +19,28 @@
 * Conda
 * R
 
+> Community
+
+* APK/Alpine
+* Cargo/Rust
+* Composer/PHP
+
 **Formats w/o Firewall**
 
+> In Product
+
 * Docker
+* GitLFS
 * Helm
 * P2
 * Raw
+
+> Community
+
+* Cabal/Haskell
+* Chef
+* CPAN/Perl
+* ELPA/Emacs
+* MS Symbol Server
+* Puppet
+* terraform
