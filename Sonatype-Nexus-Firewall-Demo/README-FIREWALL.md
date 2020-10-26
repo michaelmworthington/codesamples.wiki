@@ -9,7 +9,7 @@ List of step-by-step pages for Nexus Firewall
 * npm
 * NuGet
 * [PyPI](pypi-firewall-demo)
-* RubyGems (rubygems-firewall-demo)
+* [RubyGems](rubygems-firewall-demo)
 * YUM (EPEL)
 
 # Standard Formats
