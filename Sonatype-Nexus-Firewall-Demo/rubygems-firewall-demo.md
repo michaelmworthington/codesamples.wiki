@@ -121,7 +121,8 @@ IQ Server Report
 
 ## The NXRM Tree View shows the Quarantined component:
 
-You can reproduce the 403 - Quarantined error by clicking on the "Path" link: [http://host.docker.internal:8083/nexus/repository/rubygems.org-releases/gems/rdoc-6.0.1.gem](http://host.docker.internal:8083/nexus/repository/rubygems.org-releases/gems/rdoc-6.0.1.gem)
+You can reproduce the 403 - Quarantined error by clicking on the "Path" link:
+[http://host.docker.internal:8083/nexus/repository/rubygems.org-releases/gems/rdoc-6.0.1.gem](http://host.docker.internal:8083/nexus/repository/rubygems.org-releases/gems/rdoc-6.0.1.gem)
   
 [[images/rubygems-fw-demo-9a-tree-view.png]]  
   

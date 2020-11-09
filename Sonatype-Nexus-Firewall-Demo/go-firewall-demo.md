@@ -206,7 +206,8 @@ IQ Server Report
 
 ## The NXRM Tree View shows the Quarantined component:
 
-You can reproduce the 403 - Quarantined error by clicking on the "Path" link: [http://host.docker.internal:8081/repository/go-proxy-demo/github.com/gohouse/gorose/@v/v1.0.5.info](http://host.docker.internal:8081/repository/go-proxy-demo/github.com/gohouse/gorose/@v/v1.0.5.info)
+You can reproduce the 403 - Quarantined error by clicking on the "Path" link:
+[http://host.docker.internal:8081/repository/go-proxy-demo/github.com/gohouse/gorose/@v/v1.0.5.info](http://host.docker.internal:8081/repository/go-proxy-demo/github.com/gohouse/gorose/@v/v1.0.5.info)
   
 [[images/go-fw-demo-9a-tree-view.png]]  
   
