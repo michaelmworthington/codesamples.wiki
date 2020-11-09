@@ -1,9 +1,3 @@
-# TEMPLATE
-
-Find and Replace TODO
-
-
-
 # Introduction
 
 This page walks through the steps to set up NXRM and a CentOS Docker container 
