@@ -12,15 +12,15 @@ See the official docs at 
 # Table of Contents
 
 * [Prerequisites](#prerequisites)
-* [Step 1. Create a new Proxy Repository in NXRM](#step-1)
-* [Step 2. Enable Firewall for the New Proxy Repo](#step-2)
-* [Step 3. Run Docker Image for the Dependency Manager](#step-3)
-* [Step 4. Set the environment to download packages from NXRM](#step-4)
-* [Step 5. Install a package](#step-5)
-* [Step 6. Browse NXRM to view it](#step-6)
-* [Step 7. View the Firewall Report](#step-7)
-* [Step 8. Test Quarantine](#step-8)
-* [Step 9. Notes](#step-9)
+* [Step 1. Create a new Proxy Repository in NXRM](#step1)
+* [Step 2. Enable Firewall for the New Proxy Repo](#step2)
+* [Step 3. Run Docker Image for the Dependency Manager](#step3)
+* [Step 4. Set the environment to download packages from NXRM](#step4)
+* [Step 5. Install a package](#step5)
+* [Step 6. Browse NXRM to view it](#step6)
+* [Step 7. View the Firewall Report](#step7)
+* [Step 8. Test Quarantine](#step8)
+* [Step 9. Notes](#step9)
 
 # Prerequisites
 

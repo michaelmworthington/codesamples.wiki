@@ -10,20 +10,20 @@ This page walks through the steps to set up NXRM and a TODO Docker container
 to test TODO Firewall using [https://TODO.org/](https://TODO.org/)
 
 See the official docs at 
-[https://help.sonatype.com/repomanager3/TODO-repositories](https://help.sonatype.com/repomanager3/TODO-repositories)
+[https://help.sonatype.com/repomanager3/formats/TODO-repositories](https://help.sonatype.com/repomanager3/formats/TODO-repositories)
 
 # Table of Contents
 
 * [Prerequisites](#prerequisites)
-* [Step 1. Create a new Proxy Repository in NXRM](#step-1)
-* [Step 2. Enable Firewall for the New Proxy Repo](#step-2)
-* [Step 3. Run Docker Image for the Dependency Manager](#step-3)
-* [Step 4. Set the environment to download packages from NXRM](#step-4)
-* [Step 5. Install a package](#step-5)
-* [Step 6. Browse NXRM to view it](#step-6)
-* [Step 7. View the Firewall Report](#step-7)
-* [Step 8. Test Quarantine](#step-8)
-* [Step 9. Notes](#step-9)
+* [Step 1. Create a new Proxy Repository in NXRM](#step1)
+* [Step 2. Enable Firewall for the New Proxy Repo](#step2)
+* [Step 3. Run Docker Image for the Dependency Manager](#step3)
+* [Step 4. Set the environment to download packages from NXRM](#step4)
+* [Step 5. Install a package](#step5)
+* [Step 6. Browse NXRM to view it](#step6)
+* [Step 7. View the Firewall Report](#step7)
+* [Step 8. Test Quarantine](#step8)
+* [Step 9. Notes](#step9)
 
 # Prerequisites
 
@@ -35,13 +35,11 @@ See the official docs at 
 
 # Step 1. Create a new Proxy Repository in NXRM
 
-Use [https://TODO.org/](https://TODO.org/) as the Remote URL
+Use [https://TODO.org/](https://TODO.org/) as the Remote URL.
+Accept default values for the remainder of the settings.
 
-<div align="center">
+[[images/TODO-fw-demo-1-create-repo.png]]
 
-[[images/TODO-fw-demo-1-create-repo.png|342x266, 25%]]
-
-</div>
 
 <a name="step2" />
 
@@ -68,10 +66,6 @@ Use [https://TODO.org/](https://TODO.org/) as the Remote URL
     gem sources --add http://host.docker.internal:8083/nexus/repository/rubygems.org-releases/
     gem sources --remove https://rubygems.org/
     gem sources -c
-
-Pro Tip - shortcut to remove the last configured source
-
-    gem sources --remove `gem sources | tail -n 1`
 
 <a name="step5" />
 
