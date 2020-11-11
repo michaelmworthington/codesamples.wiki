@@ -80,13 +80,45 @@ IQ Server Report
 
 # Step 8. Test Quarantine
 
-| Not Supported |
+// install.packages(c("widgetframe"), c('0.3.0'), repos="http://host.docker.internal:8083/nexus/repository/r-group/")
+// https://cran.r-project.org/src/contrib/
+// https://cran.r-project.org/src/contrib/Archive/widgetframe/
+
+
+| LQA Support - TODO: find example |
 | --- |
+
+
+
+
+
+> readxl 1.0.0 has [CVE-2017-12110](http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-12110) with CVSS 7.8,
+> so you'll need to have Quarantine enabled in the capability you created in step 2 and Proxy=Fail 
+> in your **Security-High** policy in IQ Server
+
+    install.packages(c("readxl"), repos="http://host.docker.internal:8083/nexus/repository/r-group/")
+
+Repo List
+  
+[[images/r-fw-demo-8b-repo-list.png]]  
+  
+IQ Server Report
+  
+[[images/r-fw-demo-8c-iq-report.png]]  
 
   
 <a name="step9" />
 
 # Step 9. Notes
+
+## The NXRM Tree View shows the Quarantined component:
+
+You can reproduce the 403 - Quarantined error by clicking on the "Path" link:
+[http://host.docker.internal:8083/nexus/repository/r-group/src/contrib/Archive/readxl/readxl_1.0.0.tar.gz](http://host.docker.internal:8083/nexus/repository/r-group/src/contrib/Archive/readxl/readxl_1.0.0.tar.gz)
+  
+[[images/r-fw-demo-9a-tree-view.png]]  
+  
+[[images/r-fw-demo-9b-quarantine.png]] 
 
 ## You can view the component information panel (CIP) right in NXRM
 

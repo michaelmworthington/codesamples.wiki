@@ -89,13 +89,13 @@ IQ Server Report
 
 ## The NXRM Tree View shows the Quarantined component:
 
-You can reproduce the 403 - Quarantined error by clicking on the "Path" link: [http://host.docker.internal:8081/repository/TODO-proxy/packages/django/1.6/Django-1.6-py2.py3-none-any.whl](http://host.docker.internal:8081/repository/TODO-proxy/packages/django/1.6/Django-1.6-py2.py3-none-any.whl)
-  
-[[images/docker-fw-demo-9a-tree-view.png]]  
-  
-[[images/docker-fw-demo-9b-quarantine.png]]  
+| Not Supported |
+| --- |
 
 ## You can view the component information panel (CIP) right in NXRM
+
+| Not supported |
+| --- |
 
 [[images/docker-fw-demo-9c-tree-view-cip.png]]  
   

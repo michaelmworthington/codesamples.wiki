@@ -90,14 +90,41 @@ IQ Server Report
 
 # Step 8. Test Quarantine
 
-| Not Supported |
-| --- |
+> wget 1.19.4 has [CVE-2019-5953](http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2019-5953) with CVSS 9.8,
+> so you'll need to have Quarantine enabled in the capability you created in step 2 and Proxy=Fail 
+> in your **Security-Critical** policy in IQ Server
+
+    apt-get install wget
+
+Console Output
+  
+[[images/apt-fw-demo-8a-console-output.png]]  
+  
+Repo List
+  
+[[images/apt-fw-demo-8b-repo-list.png]]  
+  
+IQ Server Report
+  
+[[images/apt-fw-demo-8c-iq-report.png]]  
 
 <a name="step9" />
 
 # Step 9. Notes
 
+## The NXRM Tree View shows the Quarantined component:
+
+You can reproduce the 403 - Quarantined error by clicking on the "Path" link:
+[http://host.docker.internal:8083/nexus/repository/apt-ubuntu.com-proxy/pool/main/w/wget/wget_1.19.4-1ubuntu2_amd64.deb](http://host.docker.internal:8083/nexus/repository/apt-ubuntu.com-proxy/pool/main/w/wget/wget_1.19.4-1ubuntu2_amd64.deb)
+  
+[[images/apt-fw-demo-9a-tree-view.png]]  
+  
+[[images/apt-fw-demo-9b-quarantine.png]] 
+
 ## You can view the component information panel (CIP) right in NXRM
+
+| Not supported |
+| --- |
 
 [[images/apt-fw-demo-9c-tree-view-cip.png]]  
   

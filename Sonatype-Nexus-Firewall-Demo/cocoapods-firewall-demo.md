@@ -158,5 +158,8 @@ You can reproduce the 403 - Quarantined error by clicking on the "Path" link:
 
 ## As of 3.28, the CIP is not supported in NXRM for Cocoapods
 
+| Not supported |
+| --- |
+
 [[images/cocoapods-fw-demo-9c-tree-view-cip.png]]  
   

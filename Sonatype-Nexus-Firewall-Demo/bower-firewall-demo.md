@@ -106,7 +106,6 @@ IQ Server Report
 
 # Step 8. Test Quarantine
 
-TODO (use case)
 > jquery 3.0.0-rc1 has [CVE-2016-10707](http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-10707) with CVSS 7.5,
 > so you'll need to have Quarantine enabled in the capability you created in step 2 and Proxy=Fail 
 > in your **Security-High** policy in IQ Server
@@ -138,6 +137,9 @@ You can reproduce the 403 - Quarantined error by clicking on the "Path" link: [
 [[images/bower-fw-demo-9b-quarantine.png]]  
 
 ## You can view the component information panel (CIP) right in NXRM
+
+| Not supported |
+| --- |
 
 [[images/bower-fw-demo-9c-tree-view-cip.png]]  
   

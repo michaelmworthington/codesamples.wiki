@@ -108,7 +108,8 @@ IQ Server Report
 
 ## The NXRM Tree View shows the Quarantined component:
 
-You can reproduce the 403 - Quarantined error by clicking on the "Path" link: [http://host.docker.internal:8081/repository/TODO-proxy/packages/django/1.6/Django-1.6-py2.py3-none-any.whl](http://host.docker.internal:8081/repository/TODO-proxy/packages/django/1.6/Django-1.6-py2.py3-none-any.whl)
+You can reproduce the 403 - Quarantined error by clicking on the "Path" link:
+[http://host.docker.internal:8083/nexus/repository/nuget.org-proxy/AngularJS.Core/1.5.2](http://host.docker.internal:8083/nexus/repository/nuget.org-proxy/AngularJS.Core/1.5.20)
   
 [[images/nuget-fw-demo-9a-tree-view.png]]  
   
