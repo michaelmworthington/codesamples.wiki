@@ -46,5 +46,5 @@ List of step-by-step pages for Nexus Firewall
 * [CPAN/Perl](cpan-firewall-demo)
 * [ELPA/Emacs](elpa-firewall-demo)
 * [MS Symbol Server](mssymbolserver-firewall-demo)
-* [Puppet](pyppet-firewall-demo)
+* [Puppet](puppet-firewall-demo)
 * [terraform](terraform-firewall-demo)
