@@ -80,9 +80,6 @@ Repo List
   
 IQ Server Report
 
-| Not Supported |
-| --- |
-  
 [[images/apt-fw-demo-7b-iq-report.png]]  
 
 

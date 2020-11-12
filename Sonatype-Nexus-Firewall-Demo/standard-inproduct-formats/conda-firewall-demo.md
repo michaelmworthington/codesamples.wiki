@@ -111,7 +111,6 @@ IQ Server Report
 
 # Step 8. Test Quarantine
 
-TODO (use case)
 > sqlite 3.30 has [CVE-2019-19317](http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-CVE-2019-19317) with CVSS 9.8,
 > so you'll need to have Quarantine enabled in the capability you created in step 2 and Proxy=Fail 
 > in your **Security-Critical** policy in IQ Server

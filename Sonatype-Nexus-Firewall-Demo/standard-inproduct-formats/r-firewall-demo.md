@@ -80,18 +80,6 @@ IQ Server Report
 
 # Step 8. Test Quarantine
 
-// install.packages(c("widgetframe"), c('0.3.0'), repos="http://host.docker.internal:8083/nexus/repository/r-group/")
-// https://cran.r-project.org/src/contrib/
-// https://cran.r-project.org/src/contrib/Archive/widgetframe/
-
-
-| LQA Support - TODO: find example |
-| --- |
-
-
-
-
-
 > readxl 1.0.0 has [CVE-2017-12110](http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-12110) with CVSS 7.8,
 > so you'll need to have Quarantine enabled in the capability you created in step 2 and Proxy=Fail 
 > in your **Security-High** policy in IQ Server
