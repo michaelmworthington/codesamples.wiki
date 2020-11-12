@@ -93,7 +93,6 @@ IQ Server Report
 
 # Step 8. Test Quarantine
 
-TODO (use case)
 > Nagios 4.3 has [CVE-2017-14312](http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2017-14312) 
 > with CVSS 7.8, so you'll need to have Quarantine enabled in the capability you created in 
 > step 2 and Proxy=Fail in your **Security-High** policy in IQ Server
