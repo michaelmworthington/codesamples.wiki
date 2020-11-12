@@ -1,6 +1,3 @@
-
-
-
 # Introduction
 
 This page walks through the steps to set up NXRM and a Alpine Docker container 
@@ -130,6 +127,9 @@ You can reproduce the 403 - Quarantined error by clicking on the "Path" link:
 [[images/apk-fw-demo-9b-quarantine.png]]  
 
 ## You can view the component information panel (CIP) right in NXRM
+
+| Not Supported |
+| --- |
 
 [[images/apk-fw-demo-9c-tree-view-cip.png]]  
   
