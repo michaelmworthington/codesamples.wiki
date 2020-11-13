@@ -1,16 +1,10 @@
-# TEMPLATE
-
-Find and Replace TODO
-
-
-
 # Introduction
 
 This page walks through the steps to set up NXRM and a TODO Docker container 
-to test TODO Firewall using [https://TODO.org/](https://TODO.org/)
+to test TODO Firewall using [https://kubernetes-charts.storage.googleapis.com/](https://kubernetes-charts.storage.googleapis.com/)
 
 See the official docs at 
-[https://help.sonatype.com/repomanager3/formats/TODO-repositories](https://help.sonatype.com/repomanager3/formats/TODO-repositories)
+[https://help.sonatype.com/repomanager3/formats/helm-repositories](https://help.sonatype.com/repomanager3/formats/helm-repositories)
 
 # Table of Contents
 
@@ -35,23 +29,23 @@ See the official docs at 
 
 # Step 1. Create a new Proxy Repository in NXRM
 
-Use [https://TODO.org/](https://TODO.org/) as the Remote URL.
+Use [https://kubernetes-charts.storage.googleapis.com/](https://kubernetes-charts.storage.googleapis.com/) as the Remote URL.
 Accept default values for the remainder of the settings.
 
-[[images/TODO-fw-demo-1-create-repo.png]]
+[[images/helm-fw-demo-1-create-repo.png]]
 
 
 <a name="step2" />
 
 # Step 2. Enable Firewall for the New Proxy Repo
 
-[[images/TODO-fw-demo-2-enable-firewall.png]]
+[[images/helm-fw-demo-2-enable-firewall.png]]
 
 <a name="step3" />
 
 # Step 3. Run the Docker Image in Interactive Mode
 
-    docker run -it --rm TODO bash
+    docker run -it --rm dtzar/helm-kubectl
 
 > unlike the centos image used in the [Yum Firewall Demo](yum-firewall-demo), 
 > this image runs the 'TODO' command when starting the container, rather 
@@ -60,27 +54,26 @@ Accept default values for the remainder of the settings.
   
 <a name="step4" />
 
-# Step 4. Use the TODO command line to set up the repo sources
+# Step 4. Use the helm command line to set up the repo sources
 
-    TODO
-    gem sources --add http://host.docker.internal:8083/nexus/repository/rubygems.org-releases/
-    gem sources --remove https://rubygems.org/
-    gem sources -c
+    helm repo add nexusrepo http://host.docker.internal:8083/nexus/repository/helm-kubernetes-charts.storage.googleapis.com/ --username admin --password admin123
 
 <a name="step5" />
 
-# Step 5. Use TODO to Install a package
+# Step 5. Use helm to Install a package
 
-    TODO
-    gem install rdoc
+    helm fetch nexusrepo/mysql
 
-[[images/TODO-fw-demo-5-install-package.png]]
+Observe the inbound requests to NXRM in the **request.log** file:
+
+    172.19.0.1 - admin [13/Nov/2020:00:58:09 -0500] "GET /nexus/repository/helm-kubernetes-charts.storage.googleapis.com/index.yaml HTTP/1.1" 200 - 8370715 9620 "Helm/3.4.0" [qtp493982847-365] host=host.docker.internal:8083 forwarded-proto=- forwarded-host=- forwarded-port=- forwarded-server=- "new-forwarded=-" "RUT=-" "foo=-"
+    172.19.0.1 - admin [13/Nov/2020:00:59:41 -0500] "GET /nexus/repository/helm-kubernetes-charts.storage.googleapis.com/mysql-1.6.8.tgz HTTP/1.1" 200 - 11597 10463 "Helm/3.4.0" [qtp493982847-292] host=host.docker.internal:8083 forwarded-proto=- forwarded-host=- forwarded-port=- forwarded-server=- "new-forwarded=-" "RUT=-" "foo=-"
 
 <a name="step6" />
 
 # Step 6. Browse the Proxy Repo
 
-[[images/TODO-fw-demo-6-browse-repo.png]]
+[[images/helm-fw-demo-6-browse-repo.png]]
 
 <a name="step7" />
 
@@ -88,35 +81,19 @@ Accept default values for the remainder of the settings.
 
 Repo List
 
-[[images/TODO-fw-demo-7a-repo-list.png]]
+[[images/helm-fw-demo-7a-repo-list.png]]
   
 IQ Server Report
   
-[[images/TODO-fw-demo-7b-iq-report.png]]  
+[[images/helm-fw-demo-7b-iq-report.png]]  
 
 
 <a name="step8" />
 
 # Step 8. Test Quarantine
 
-TODO (use case)
-> rdoc 6.0.2 has [CVE-2014-0026](http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-0026) with CVSS 5.4,
-> so you'll need to have Quarantine enabled in the capability you created in step 2 and Proxy=Fail 
-> in your **Security-Medium** policy in IQ Server
-
-    gem install rdoc -v 6.0.1
-
-Console Output
-  
-[[images/TODO-fw-demo-8a-console-output.png]]  
-  
-Repo List
-  
-[[images/TODO-fw-demo-8b-repo-list.png]]  
-  
-IQ Server Report
-  
-[[images/TODO-fw-demo-8c-iq-report.png]]  
+| Not Supported |
+| --- |
   
 <a name="step9" />
 
@@ -124,13 +101,13 @@ IQ Server Report
 
 ## The NXRM Tree View shows the Quarantined component:
 
-You can reproduce the 403 - Quarantined error by clicking on the "Path" link: [http://host.docker.internal:8081/repository/TODO-proxy/packages/django/1.6/Django-1.6-py2.py3-none-any.whl](http://host.docker.internal:8081/repository/TODO-proxy/packages/django/1.6/Django-1.6-py2.py3-none-any.whl)
-  
-[[images/TODO-fw-demo-9a-tree-view.png]]  
-  
-[[images/TODO-fw-demo-9b-quarantine.png]]  
+| Not Supported |
+| --- |
 
 ## You can view the component information panel (CIP) right in NXRM
 
-[[images/TODO-fw-demo-9c-tree-view-cip.png]]  
+| Not supported |
+| --- |
+
+[[images/helm-fw-demo-9c-tree-view-cip.png]]  
   

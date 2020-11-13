@@ -1,16 +1,10 @@
-# TEMPLATE
-
-Find and Replace TODO
-
-
-
 # Introduction
 
-This page walks through the steps to set up NXRM and a TODO Docker container 
-to test TODO Firewall using [https://TODO.org/](https://TODO.org/)
+This page walks through the steps to set up NXRM 
+to test Raw Firewall using [https://github.com/sass/node-sass/releases](https://github.com/sass/node-sass/releases)
 
 See the official docs at 
-[https://help.sonatype.com/repomanager3/formats/TODO-repositories](https://help.sonatype.com/repomanager3/formats/TODO-repositories)
+[https://help.sonatype.com/repomanager3/formats/raw-repositories](https://help.sonatype.com/repomanager3/formats/raw-repositories)
 
 # Table of Contents
 
@@ -35,52 +29,35 @@ See the official docs at 
 
 # Step 1. Create a new Proxy Repository in NXRM
 
-Use [https://TODO.org/](https://TODO.org/) as the Remote URL.
+Use [https://github.com/sass/node-sass/releases](https://github.com/sass/node-sass/releases) as the Remote URL.
 Accept default values for the remainder of the settings.
 
-[[images/TODO-fw-demo-1-create-repo.png]]
+[[images/raw-fw-demo-1-create-repo.png]]
 
 
 <a name="step2" />
 
 # Step 2. Enable Firewall for the New Proxy Repo
 
-[[images/TODO-fw-demo-2-enable-firewall.png]]
-
-<a name="step3" />
-
-# Step 3. Run the Docker Image in Interactive Mode
-
-    docker run -it --rm TODO bash
-
-> unlike the centos image used in the [Yum Firewall Demo](yum-firewall-demo), 
-> this image runs the 'TODO' command when starting the container, rather 
-> than plain 'bash'. since i want to run a couple TODO commands, 
-> force docker to run bash.
-  
-<a name="step4" />
-
-# Step 4. Use the TODO command line to set up the repo sources
-
-    TODO
-    gem sources --add http://host.docker.internal:8083/nexus/repository/rubygems.org-releases/
-    gem sources --remove https://rubygems.org/
-    gem sources -c
+[[images/raw-fw-demo-2-enable-firewall.png]]
 
 <a name="step5" />
 
-# Step 5. Use TODO to Install a package
+# Step 5. Use your browser to download a package
 
-    TODO
-    gem install rdoc
+Replace the original root url with the NXRM repo root url
 
-[[images/TODO-fw-demo-5-install-package.png]]
+* https://github.com/sass/node-sass/releases/download/v5.0.0/darwin-x64-64_binding.node
+
+with 
+
+* http://host.docker.internal:8000/nexus/repository/raw-github.com-node-sass-releases/download/v5.0.0/darwin-x64-64_binding.node
 
 <a name="step6" />
 
 # Step 6. Browse the Proxy Repo
 
-[[images/TODO-fw-demo-6-browse-repo.png]]
+[[images/raw-fw-demo-6-browse-repo.png]]
 
 <a name="step7" />
 
@@ -88,35 +65,19 @@ Accept default values for the remainder of the settings.
 
 Repo List
 
-[[images/TODO-fw-demo-7a-repo-list.png]]
+[[images/raw-fw-demo-7a-repo-list.png]]
   
 IQ Server Report
   
-[[images/TODO-fw-demo-7b-iq-report.png]]  
+[[images/raw-fw-demo-7b-iq-report.png]]  
 
 
 <a name="step8" />
 
 # Step 8. Test Quarantine
 
-TODO (use case)
-> rdoc 6.0.2 has [CVE-2014-0026](http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-0026) with CVSS 5.4,
-> so you'll need to have Quarantine enabled in the capability you created in step 2 and Proxy=Fail 
-> in your **Security-Medium** policy in IQ Server
-
-    gem install rdoc -v 6.0.1
-
-Console Output
-  
-[[images/TODO-fw-demo-8a-console-output.png]]  
-  
-Repo List
-  
-[[images/TODO-fw-demo-8b-repo-list.png]]  
-  
-IQ Server Report
-  
-[[images/TODO-fw-demo-8c-iq-report.png]]  
+| Not Supported |
+| --- |
   
 <a name="step9" />
 
@@ -124,13 +85,13 @@ IQ Server Report
 
 ## The NXRM Tree View shows the Quarantined component:
 
-You can reproduce the 403 - Quarantined error by clicking on the "Path" link: [http://host.docker.internal:8081/repository/TODO-proxy/packages/django/1.6/Django-1.6-py2.py3-none-any.whl](http://host.docker.internal:8081/repository/TODO-proxy/packages/django/1.6/Django-1.6-py2.py3-none-any.whl)
-  
-[[images/TODO-fw-demo-9a-tree-view.png]]  
-  
-[[images/TODO-fw-demo-9b-quarantine.png]]  
+| Not Supported |
+| --- |
 
 ## You can view the component information panel (CIP) right in NXRM
 
-[[images/TODO-fw-demo-9c-tree-view-cip.png]]  
+| Not supported |
+| --- |
+
+[[images/raw-fw-demo-9c-tree-view-cip.png]]  
   
