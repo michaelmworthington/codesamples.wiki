@@ -47,6 +47,11 @@ Accept default values for the remainder of the settings.
 
     docker run -it --rm cpan/perl-common bash
 
+> unlike the centos image used in the [Yum Firewall Demo](yum-firewall-demo), 
+> this image runs the 'maven' command when starting the container, rather 
+> than plain 'bash'. since i want to run a couple maven commands, 
+> force docker to run bash.
+
 <a name="step4" />
 
 # Step 4. Use the cpan command line to set up the repo sources

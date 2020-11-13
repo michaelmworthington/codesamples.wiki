@@ -57,7 +57,7 @@ Then create `~/.chef/knife.rb` to
        
 <a name="step5" />
 
-# Step 5. Use cabal to Install a package
+# Step 5. Use knife to Install a package
 
     knife supermarket download mysql
 
