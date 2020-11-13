@@ -47,11 +47,6 @@ Accept default values for the remainder of the settings.
 
     docker run -it --rm dtzar/helm-kubectl
 
-> unlike the centos image used in the [Yum Firewall Demo](yum-firewall-demo), 
-> this image runs the 'TODO' command when starting the container, rather 
-> than plain 'bash'. since i want to run a couple TODO commands, 
-> force docker to run bash.
-  
 <a name="step4" />
 
 # Step 4. Use the helm command line to set up the repo sources
