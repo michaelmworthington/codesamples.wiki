@@ -1,7 +1,7 @@
 # Introduction
 
-This page walks through the steps to set up NXRM and a TODO Docker container 
-to test TODO Firewall using [https://kubernetes-charts.storage.googleapis.com/](https://kubernetes-charts.storage.googleapis.com/)
+This page walks through the steps to set up NXRM and a Helm Docker container 
+to test Helm Firewall using [https://kubernetes-charts.storage.googleapis.com/](https://kubernetes-charts.storage.googleapis.com/)
 
 See the official docs at 
 [https://help.sonatype.com/repomanager3/formats/helm-repositories](https://help.sonatype.com/repomanager3/formats/helm-repositories)
